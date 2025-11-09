@@ -1,0 +1,42 @@
+{
+  "type": 1,
+  "title": "Prowlarr",
+  "name": "prowlarr",
+  "description": "Prowlarr is an indexer manager for Sonarr and Radarr.",
+  "logo": "https://raw.githubusercontent.com/SelfhostedPro/selfhosted_templates/master/Images/prowlarr.png",
+  "image": "lscr.io/linuxserver/prowlarr:latest",
+  "categories": ["Video", "Automation"],
+  "platform": "linux",
+  "restart_policy": "unless-stopped",
+  "ports": [
+    {
+      "WebUI": "9696:9696/tcp"
+    }
+  ],
+  "volumes": [
+    {
+      "container": "/config",
+      "bind": "!config/Prowlarr"
+    },
+    {
+      "container": "/data",
+      "bind": "!data"
+    }
+  ],
+  "env": [
+    {
+      "name": "PUID",
+      "label": "PUID",
+      "default": "!PUID"
+    },
+    {
+      "name": "PGID",
+      "label": "PGID",
+      "default": "!PGID"
+    },
+    {
+      "name": "TZ",
+      "label": "TZ"
+    }
+  ]
+}
